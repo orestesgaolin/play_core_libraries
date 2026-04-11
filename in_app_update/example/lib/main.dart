@@ -4,6 +4,7 @@ import 'package:appupdate_example/wrapper_page.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:play_in_app_update/play_in_app_update.dart';
+import 'package:jni_flutter/jni_flutter.dart' as jnif;
 
 void main() {
   runApp(const AppUpdatePage());
@@ -40,7 +41,6 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
     onInstallSuccessListener = OnSuccessListener.implement(
       $OnSuccessListener(
         onSuccess$async: true,
-        TResult: InstallStatus.type,
         onSuccess: (result) {
           localPrint('Update success $result');
         },
@@ -69,7 +69,6 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
     onAppUpdateSuccessListener = OnSuccessListener.implement(
       $OnSuccessListener<AppUpdateInfo>(
         onSuccess$async: true,
-        TResult: AppUpdateInfo.type,
         onSuccess: (result) {
           setState(() {
             installStatus = result?.installStatus();
@@ -115,7 +114,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
       localPrint('Engine ID is null');
       return;
     }
-    final context = Jni.androidApplicationContext;
+    final context = jnif.androidApplicationContext;
 
     manager = AppUpdateManagerFactory.create(context);
 
@@ -204,7 +203,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
         localPrint('Engine ID is null');
         return;
       }
-      final activity = Jni.androidActivity(engineId);
+      final activity = jnif.androidActivity(engineId);
       if (activity == null) {
         localPrint('Activity is null');
         return;
@@ -243,7 +242,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
       localPrint('Engine ID is null');
       return;
     }
-    final activity = Jni.androidActivity(engineId);
+    final activity = jnif.androidActivity(engineId);
     if (activity == null) {
       localPrint('Activity is null');
       return;

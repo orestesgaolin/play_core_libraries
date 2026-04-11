@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:jni/jni.dart' as jni;
+import 'package:jni_flutter/jni_flutter.dart' as jnif;
 
 import 'src/bindings.g.dart';
 
@@ -22,7 +23,7 @@ class PlayInAppUpdate {
       throw UnsupportedError('play_in_app_update only works on Android');
     }
 
-    final context = jni.Jni.androidApplicationContext;
+    final context = jnif.androidApplicationContext;
 
     final manager = AppUpdateManagerFactory.create(context);
     return PlayInAppUpdate._(manager, engineId ?? PlatformDispatcher.instance.engineId);
@@ -132,7 +133,7 @@ class PlayInAppUpdate {
       throw StateError('Flutter engineId is null; ensure WidgetsFlutterBinding is initialized');
     }
 
-    final activity = jni.Jni.androidActivity(id);
+    final activity = jnif.androidActivity(id);
     if (activity == null) {
       throw StateError('Android Activity is null');
     }
@@ -239,7 +240,6 @@ class PlayInAppUpdate {
 
     final success = OnSuccessListener.implement(
       $OnSuccessListener<TResult>(
-        TResult: task.TResult,
         onSuccess$async: true,
         onSuccess: (value) {
           try {
