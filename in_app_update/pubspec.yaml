@@ -1,6 +1,6 @@
 name: play_in_app_update
 description: "Bindings for Google Play In-App Update Library"
-version: 1.0.1
+version: 1.1.0-pre.1
 homepage: "https://github.com/orestesgaolin/play_core_libraries"
 repository: "https://github.com/orestesgaolin/play_core_libraries/tree/main/in_app_update"
 topics: ["android", "google-play", "update", "in-app-update", "force-update"]
