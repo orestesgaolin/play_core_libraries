@@ -114,7 +114,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
       localPrint('Engine ID is null');
       return;
     }
-    final context = jnif.androidApplicationContext;
+    final context = jnif.androidApplicationContext.as(Context.type);
 
     manager = AppUpdateManagerFactory.create(context);
 
@@ -158,15 +158,18 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
         appBar: AppBar(title: const Text('In-app Update test')),
         body: ListView(
           children: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => const InAppWrapperUpdatePage(),
-                  ),
-                );
-              },
-              child: const Text('See wrapper example'),
+            // The Builder provides a context below MaterialApp, where the Navigator lives.
+            Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const InAppWrapperUpdatePage(),
+                    ),
+                  );
+                },
+                child: const Text('See wrapper example'),
+              ),
             ),
             ElevatedButton(onPressed: updateTest, child: const Text('Check for update')),
             if (appUpdateInfo != null) ...[
@@ -218,7 +221,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
 
       _updateTask = manager?.startUpdateFlow(
         appUpdateInfo!,
-        activity,
+        activity.as(Activity.type),
         AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE) //
             .setAllowAssetPackDeletion(true)
             .build(),
@@ -257,7 +260,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
 
     _updateTask = manager?.startUpdateFlow(
       appUpdateInfo!,
-      activity,
+      activity.as(Activity.type),
       AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).setAllowAssetPackDeletion(true).build(),
     );
 
