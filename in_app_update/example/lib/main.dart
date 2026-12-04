@@ -114,7 +114,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
       localPrint('Engine ID is null');
       return;
     }
-    final context = jnif.androidApplicationContext;
+    final context = jnif.androidApplicationContext.as(Context.type);
 
     manager = AppUpdateManagerFactory.create(context);
 
@@ -218,7 +218,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
 
       _updateTask = manager?.startUpdateFlow(
         appUpdateInfo!,
-        activity,
+        activity.as(Activity.type),
         AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE) //
             .setAllowAssetPackDeletion(true)
             .build(),
@@ -257,7 +257,7 @@ class _AppUpdatePageState extends State<AppUpdatePage> {
 
     _updateTask = manager?.startUpdateFlow(
       appUpdateInfo!,
-      activity,
+      activity.as(Activity.type),
       AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).setAllowAssetPackDeletion(true).build(),
     );
 

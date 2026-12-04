@@ -23,7 +23,7 @@ class PlayInAppUpdate {
       throw UnsupportedError('play_in_app_update only works on Android');
     }
 
-    final context = jnif.androidApplicationContext;
+    final context = jnif.androidApplicationContext.as(Context.type);
 
     final manager = AppUpdateManagerFactory.create(context);
     return PlayInAppUpdate._(manager, engineId ?? PlatformDispatcher.instance.engineId);
@@ -127,7 +127,7 @@ class PlayInAppUpdate {
     return _mapInfo(_lastInfo!);
   }
 
-  jni.JObject _requireActivity() {
+  Activity _requireActivity() {
     final id = _engineId ?? PlatformDispatcher.instance.engineId;
     if (id == null) {
       throw StateError('Flutter engineId is null; ensure WidgetsFlutterBinding is initialized');
@@ -137,7 +137,7 @@ class PlayInAppUpdate {
     if (activity == null) {
       throw StateError('Android Activity is null');
     }
-    return activity;
+    return activity.as(Activity.type);
   }
 
   void _registerStateListener(InstallStateUpdatedListenerProxy listener) {

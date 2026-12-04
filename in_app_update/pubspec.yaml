@@ -7,23 +7,23 @@ topics: ["android", "google-play", "update", "in-app-update", "force-update"]
 issue_tracker: "https://github.com/orestesgaolin/play_core_libraries/issues"
 
 environment:
-  sdk: ^3.10.0
-  flutter: ">=3.3.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  jni: ^1.0.0
-  jni_flutter: ^1.0.1
+  jni: ^1.2.1
+  jni_flutter: ^1.1.0
   plugin_platform_interface: ^2.1.8
 
 dev_dependencies:
   ffi: ^2.2.0
-  ffigen: ^20.1.1
+  ffigen: ^23.0.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  jnigen: ^0.16.0
+  jnigen: ^1.1.1
 
 flutter:
   plugin:

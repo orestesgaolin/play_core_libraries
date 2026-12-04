@@ -26,12 +26,11 @@ Currently supports:
 See `example/lib/main.dart` for a complete example.
 
 ```dart
-import 'package:appupdate/appupdate.dart';
+import 'package:jni_flutter/jni_flutter.dart' as jnif;
+import 'package:play_in_app_update/play_in_app_update.dart';
 
 // Initialize the App Update Manager
-final engineId = PlatformDispatcher.instance.engineId;
-
-final context = Jni.androidApplicationContext;
+final context = jnif.androidApplicationContext.as(Context.type);
 final manager = AppUpdateManagerFactory.create(context);
 
 // Check for available updates
@@ -43,7 +42,7 @@ final appInfoTask = manager.getAppUpdateInfo();
 ```dart
 // Start a flexible update
 final engineId = PlatformDispatcher.instance.engineId;
-final activity = Jni.androidActivity(engineId);
+final activity = jnif.androidActivity(engineId!)!.as(Activity.type);
 final updateTask = manager.startUpdateFlow(
   appUpdateInfo,
   activity,
@@ -149,17 +148,19 @@ Contributions are welcome!
 
 ### Regenerating JNI bindings
 
-First build the example apk:
-
-```sh
-cd example
-flutter build apk
-```
-
-Then run the jnigen tool to regenerate the bindings:
+Run the jnigen tool to regenerate the bindings (it resolves the Gradle classpath through the example app):
 
 ```sh
 dart run tool/jnigen.dart
+```
+
+### Running the integration tests
+
+With an Android device or emulator connected:
+
+```sh
+cd example
+flutter test integration_test
 ```
 
 ## License
